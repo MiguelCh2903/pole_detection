@@ -1,0 +1,44 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# ROS2 build artifacts
+build/
+install/
+log/
+*.egg-info/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Model weights and data (uncomment if needed)
+# *.pth
+# *.pt
+# *.onnx
+# *.weights
+
+# Saved images from detection
+/tmp/pole_detection/
+
+# OS files
+Thumbs.db
+.DS_Store
