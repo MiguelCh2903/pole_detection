@@ -30,11 +30,15 @@ log/
 .coverage
 htmlcov/
 
-# Model weights and data (uncomment if needed)
-# *.pth
-# *.pt
-# *.onnx
-# *.weights
+# Model weights and files (large files)
+*.pth
+*.pt
+*.onnx
+*.engine
+*.weights
+models/*.engine
+models/*.onnx
+models/*.pth
 
 # Saved images from detection
 /tmp/pole_detection/

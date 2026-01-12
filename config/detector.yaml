@@ -1,39 +1,43 @@
-model:
-  # Ruta al checkpoint finetuneado. Dejar vacío para usar pesos por defecto.
-  weights: ""
-  optimize: true
+# Object Detection Configuration
+# Configuration for segmentation mask generation node
 
-# modo: 'latest' (descarta frames viejos) o 'buffered' (cola de imagenes procesadas en orden)
+model:
+  # Model paths for different backends
+  # For GPU: use TensorRT (.engine file)
+  # For CPU: use ONNX (.onnx file)
+  tensorrt: "models/best_yolov8m_seg.engine"
+  onnx: "models/best_yolov8m_seg.onnx"
+  # Imgsz for inference
+  imgsz: 640
+
+# Processing mode: 'latest' (drop old frames) or 'buffered' (queue-based processing)
 mode: latest
 
-cameras:
-  - name: cam0
-    topic: /camera_left/image_raw/compressed
-    pub_topic: /camera_left/detections_image
-    enabled: true
-    compressed: true
-    publish_compressed: true
-    jpeg_quality: 85
-    save_images: false
-    save_path: /tmp/pole_detection/cam0
-    max_size: 640  # Reduced for performance
-    confidence: 0.5
-    buffer_size: 4
-
-  - name: cam1
-    topic: /camera_right/image_raw/compressed
-    pub_topic: /camera_right/detections_image
-    enabled: true
-    compressed: true
-    publish_compressed: true
-    jpeg_quality: 85
-    save_images: false
-    save_path: /tmp/pole_detection/cam1
-    max_size: 640
-    confidence: 0.5
-    buffer_size: 4
-
-# Clase objetivo (índice COCO) - por defecto 1 (pole según su ajuste)
+# Target object class to detect
 target_class_id: 1
 target_class_name: pole
 
+# Camera configurations
+cameras:
+  - name: cam0
+    topic: /camera_left/image_raw/compressed
+    mask_topic: /camera_left/segmentation_mask
+    overlay_topic: /camera_left/overlay
+    enabled: true
+    compressed: true
+    publish_overlay: true
+    max_size: 640 # Resolución completa para GPU
+    confidence: 0.5 # Detection confidence threshold
+    buffer_size: 2 # Buffer pequeño para baja latencia
+    use_gpu: true # Use GPU if available (auto-fallback to CPU)
+    mode: latest # Procesar siempre el frame más reciente
+
+  - name: cam1
+    topic: /camera_right/image_raw/compressed
+    mask_topic: /camera_right/segmentation_mask
+    enabled: false
+    compressed: true
+    max_size: 480 # Max resolution for inference (lower = faster, less RAM)
+    confidence: 0.5
+    buffer_size: 1 # Reduced to minimize memory usage
+    use_gpu: true
